@@ -1,6 +1,6 @@
 {
   "source": "TCMB EVDS TP.TUKFIY2025.GENEL (TÜFE genel endeks) — yıllık değişim tool/update_inflation.dart tarafından hesaplandı",
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-12-04",
   "series": [
     {
       "ym": "2023-08",
@@ -231,6 +231,12 @@
       "yoy": 29.77,
       "idx": 140.77,
       "mom": 2.58
+    },
+    {
+      "ym": "2026-11",
+      "yoy": 30.08,
+      "idx": 142.33,
+      "mom": 1.11
     }
   ]
 }
