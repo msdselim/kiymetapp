@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kıymet'i indir</title>
+<meta name="description" content="Kıymet: harcamanı sor, anında gör. iPhone ve Android için ücretsiz.">
+<meta name="robots" content="noindex">
+<script>
+  // Akıllı indirme linki: telefona göre doğru mağazaya yönlendirir.
+  // Kaynak takibi: indir.html?k=instagram -> Play: utm_source=instagram, App Store: ct=instagram
+  var IOS_ID = "6807547008";
+  var ANDROID_ID = "com.kiymetapp";
+  var APPLE_PT = ""; // App Store Connect > Analytics > Campaigns'teki "provider token" (ct takibi icin gerekli). Bossa ct gonderilmez.
+
+  var k = (new URLSearchParams(location.search).get("k") || "web").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "web";
+  var ref = "utm_source=" + k + "&utm_medium=smartlink&utm_campaign=indir";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + ANDROID_ID + "&referrer=" + encodeURIComponent(ref);
+  var IOS = "https://apps.apple.com/tr/app/id" + IOS_ID + (APPLE_PT ? "?pt=" + APPLE_PT + "&ct=" + k + "&mt=8" : "");
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isIOS) location.replace(IOS);
+  else if (isAndroid) location.replace(PLAY);
+</script>
+<style>
+  :root { --ink:#1b1d1a; --muted:#5f655d; --bg:#f7f5f0; --green:#16684d; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; padding:24px; }
+  main { max-width:420px; width:100%; text-align:center; }
+  h1 { font-size:34px; margin:0 0 8px; letter-spacing:-0.5px; }
+  p { color:var(--muted); margin:0 0 28px; }
+  a.btn { display:block; padding:16px; margin:0 0 12px; border-radius:14px; text-decoration:none;
+          font-weight:600; background:var(--green); color:#fff; }
+  a.btn.alt { background:#fff; color:var(--green); border:2px solid var(--green); }
+  small { display:block; margin-top:20px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kıymet</h1>
+  <p>Harcamanı sor, anında gör.</p>
+  <a class="btn" id="ios" href="https://apps.apple.com/tr/app/id6807547008">iPhone için App Store</a>
+  <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.kiymetapp">Android için Google Play</a>
+  <small>Ücretsiz indirilir, isteğe bağlı premium içerir.</small>
+</main>
+<script>
+  document.getElementById("ios").href = IOS;
+  document.getElementById("android").href = PLAY;
+</script>
+</body>
+</html>
