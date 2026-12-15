@@ -25,8 +25,7 @@
 <body>
 <a class="back" href="index.html">&larr; Hukuki Belgeler</a>
 <h1>Kıymet Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 2026-10-12 · Geliştirici: Muhammed Selim Doğan · kiymetapp@gmail.com</p>
-
+<p class="meta">Son güncelleme: 2026-12-13 · dgnmedya@gmail.com</p>
 
 <h2>1. Giriş</h2>
 <p>Kıymet ("uygulama"), kişisel finansal bilgilerinizin gizliliğini en üst düzeyde korumayı taahhüt eder. Bu politika, hangi verilerin ne amaçla toplandığını, nerede saklandığını ve kiminle paylaşıldığını açıklar. Uygulama <strong>çoklu profil</strong> desteği sunar (aynı cihazda en fazla 5 profil); bu politika her profil için aynı şekilde geçerlidir.</p>
@@ -35,61 +34,81 @@
 <p><strong>Finansal verileriniz (harcama/gelir/yatırım/borç tutarları, kategoriler, notlar, kur snapshot'ları, bütçe/hedef/kredi kartı/abonelik kayıtları) cihazınızda saklanır ve varsayılan olarak hiçbir sunucuya gönderilmez.</strong></p>
 <ul>
   <li><strong>Şifreleme:</strong> Tüm veriler AES-256 ile şifrelidir. Şifreleme anahtarı Android Keystore / iOS Keychain ile korunur.</li>
-  <li><strong>Çoklu profil:</strong> Her profilin verisi aynı cihazda, aynı şifreleme yöntemiyle ayrı ayrı saklanır. Profiller arası veri paylaşımı yalnızca siz açıkça bir işlem yaparsanız gerçekleşir.</li>
-  <li><strong>Yerel yedek:</strong> İsteğe bağlı şifreli <code>.kbk</code> yedek dosyası oluşturabilir, istediğiniz kanaldan paylaşabilirsiniz. Parola kaybolursa yedek açılamaz, geliştirici de açamaz.</li>
+  <li><strong>Çoklu profil:</strong> Birden fazla profil oluşturabilirsiniz (ör. kişisel/iş ayrımı). Her profilin verisi aynı cihazda, aynı şifreleme yöntemiyle <strong>ayrı ayrı</strong> saklanır. Profiller arası veri paylaşımı yalnızca siz açıkça bir işlem yaparsanız (ör. yerel yedeği başka bir profile geri yüklerseniz) gerçekleşir.</li>
+  <li><strong>Yerel yedek:</strong> İsteğe bağlı olarak şifreli <code>.kbk</code> yedek dosyası oluşturabilir, bunu istediğiniz kanaldan (e-posta, dosya uygulaması, bulut depolama) paylaşabilirsiniz. Yedek dosyası sizin belirlediğiniz parolayla şifrelenir; parola kaybolursa yedek AÇILAMAZ, geliştirici de açamaz.</li>
 </ul>
 
 <h2>3. Mikrofon — Sesli İşlem Kaydı</h2>
-<p>Ses tanıma işletim sisteminin yerleşik konuşma tanıma motoru (<code>speech_to_text</code> paketi) üzerinden yapılır: ham ses kaydı hiçbir zaman diske yazılmaz, ancak tanıma sırasında sesiniz platformun konuşma tanıma servisine (Android'de Google, iOS'ta Apple) anlık olarak iletilip işlenebilir. Bu servisler sesi yalnızca metne çevirmek için kullanır, kayıt olarak saklamaz. Tanınan metin ilgili işlem alanlarına dönüştürülür ve cihazda şifreli olarak saklanır. Mikrofon izni vermezseniz sadece sesli kayıt özelliği kullanılamaz.</p>
+<p>Uygulama, harcama/gelir/yatırım kaydını sesle girebilmeniz için mikrofon erişimi ister. Ses tanıma işletim sisteminin yerleşik konuşma tanıma motoru (<code>speech_to_text</code> paketi) üzerinden yapılır: <strong>ham ses kaydı hiçbir zaman diske yazılmaz</strong>, ancak bu tanıma sırasında sesiniz platformun konuşma tanıma servisine (Android'de Google, iOS'ta Apple) anlık olarak iletilip işlenebilir. Bu servisler sesi yalnızca metne çevirmek için kullanır, ses kaydı olarak saklamaz. Ses, uygulamanın kendi sunucusuna gönderilmez ve yedeğe girmez. Tanınan metin, ilgili işlem alanlarına (tutar/ kategori/varlık türü) dönüştürülür ve cihazda şifreli olarak saklanır. Mikrofon izni vermezseniz sesli kayıt özelliğini kullanamazsınız, uygulamanın diğer bölümleri etkilenmez.</p>
+<p><strong>Cihaz içi tanıma:</strong> Android'de cihazınız destekliyorsa (Android 12 ve üzeri, Türkçe dil paketi yüklü) tanıma önce cihaz üzerinde yapılır ve ses telefondan çıkmaz; desteklenmiyorsa Google'ın konuşma tanıma servisi kullanılır. iOS'ta tanımanın cihazda mı Apple sunucularında mı yapılacağına işletim sistemi karar verir.</p>
+<p><strong>Kıymet'e Sor:</strong> Yazarak ya da sesle sorduğunuz sorular ve cevapları tamamen cihazınızda hesaplanır. Soru metni, soru geçmişi ve Ana Ekran'a sabitlediğiniz sorular hiçbir sunucuya gönderilmez ve yedeğe de girmez. Kur/hisse soruları yalnız halka açık piyasa servislerinden güncel fiyatı çeker (bkz. bölüm 6); bu sorguda sorunuz ya da kişisel bilginiz gönderilmez. Sesle sorarken tanıma bu bölümdeki kurallara tabidir. Siri ile sorulan soru Apple tarafından işlenir.</p>
 
 <h2>4. Kamera — Fiş/Ekran Görüntüsü Tarama (OCR)</h2>
-<p>Fiş ve portföy ekran görüntüsü tarama, <strong>cihaz üzerinde</strong> (Google ML Kit — internete görsel gönderilmez) işlenir. Ham fotoğraf kaydedilmez veya sunucuya iletilmez; yalnızca çıkarılan ürün/tutar/tarih bilgisi, onayınızdan sonra cihazda şifreli saklanır.</p>
+<p>"Fiyat Geçmişim" (fiş tarama) ve "İçe Aktar" (portföy ekran görüntüsü) özellikleri kamerayı veya galeriden seçilen bir görseli <strong>cihaz üzerinde</strong> (Google ML Kit metin tanıma — internete görsel gönderilmez) işler. <strong>Ham fotoğraf kaydedilmez veya sunucuya iletilmez</strong>; yalnızca taramadan çıkarılan ürün adı/ tutar/tarih gibi metin/rakam bilgisi, onayınızdan sonra cihazda şifreli olarak saklanır. Kamera/galeri izni vermezseniz yalnızca bu iki özelliği kullanamazsınız.</p>
+
+<p>Banka ekstresi (PDF veya ekran görüntüsü), fiş, portföy ekran görüntüsü ve ürün etiketi görüntüsü yalnızca cihazınızda okunur (Google ML Kit metin tanıma ve cihaz içi PDF okuma). Dosya veya görüntü internete gönderilmez ve uygulamamız bunları saklamaz. Yalnızca sizin onayladığınız satırlardan çıkan bilgi (tutar, tarih, açıklama, kategori) cihazınızda şifreli olarak saklanır. Ekstre yapısı tanılama özelliğini kendiniz paylaşırsanız, paylaşılan metinde ad, kart numarası ve işyeri adları gizlenir, tarih ve tutarlar değiştirilir. Ekstre içe aktarma BETA'dır; sonuçları kaydetmeden önce kontrol etmenizi öneririz.</p>
+<p>Bedel Merceği: etiket fotoğrafı cihazınızda okunur ve saklanmaz. Tutarı sesle girerseniz ses, bölüm 3'teki sesli giriş kurallarına tabidir: ses cihazın konuşma tanıma servisi tarafından işlenir, uygulamanın kendi sunucusuna gönderilmez; ancak platform servisi (Android'de Google, iOS'ta Apple) sesi kendi sunucusunda işleyebilir.</p>
 
 <h2>5. Google ile Giriş ve Bulut Yedek</h2>
-<p>"Google ile Giriş Yap" tercih ederseniz, Google'ın resmî giriş bileşeni (<code>google_sign_in</code> paketi) üzerinden ad, e-posta ve hesap kimliği bilginiz alınır ve Firebase Authentication ile doğrulanır. Bu bilgi yalnızca bulut yedeğinize giriş yapmak için kullanılır; reklam veya profilleme için kullanılmaz. İsteğe bağlı şifreli bulut yedek özelliğini açarsanız, yerel yedeğinizle aynı formattaki veri, sizin belirlediğiniz ayrı bir parolayla şifrelenip Google Firestore'da saklanır. <strong>Bu parola yalnızca cihazınızın güvenli deposunda tutulur, sunucuya asla gönderilmez</strong> — geliştirici dahil hiç kimse parola olmadan bulut yedeğinizi çözemez. Google hesap bilgisi finansal verinizle ilişkilendirilmez.</p>
+<p>"Google ile Giriş Yap" tercih ederseniz:</p>
+<ul>
+  <li>Google'ın resmî giriş bileşeni (<code>google_sign_in</code> paketi) üzerinden Google hesabınızın <strong>ad, e-posta adresi ve hesap kimliği</strong> bilgisi alınır ve Firebase Authentication ile doğrulanır. Bu bilgi YALNIZCA bulut yedeğinize giriş yapmak (yedeğin size ait olduğunu doğrulamak) için kullanılır; reklam, profilleme veya finansal verinizle ilişkilendirme amacıyla kullanılmaz.</li>
+  <li>Bu girişe bağlı olarak, isteğe bağlı <strong>şifreli bulut yedek</strong> özelliğini açabilirsiniz: yerel <code>.kbk</code> yedeğinizle AYNI şifreleme formatındaki veri, sizin belirlediğiniz ayrı bir bulut-yedek parolasıyla şifrelenip Google Firestore'da (<code>backups/&lt;hesap-id&gt;/</code> altında) saklanır. <strong>Bu parola cihazınızın güvenli deposunda (Android Keystore/iOS Keychain destekli secure storage) tutulur, sunucuya asla gönderilmez</strong> — yani geliştirici de dâhil hiç kimse bulut yedeğinizi bu parola olmadan çözemez.</li>
+  <li>Google hesap bilgisi, finansal verilerinizle <strong>ilişkilendirilmez</strong> (yalnızca bulut yedeğinizi hangi hesaba yüklediğinizi ayırt etmek için kullanılır).</li>
+  <li>Google ile girişi hiç kullanmadan uygulamayı tamamen offline kullanabilirsiniz; bu durumda bu maddedeki hiçbir veri toplanmaz.</li>
+</ul>
 
 <h2>6. Üçüncü Taraf Piyasa Veri API'leri</h2>
+<p>Uygulama, döviz/altın/kripto/hisse kurlarını sorgulamak için aşağıdaki halka açık API'leri kullanır. Bu sorgularda <strong>kişisel veya finansal bilginiz gönderilmez</strong> — yalnızca genel kur/fiyat isteği yapılır:</p>
 <table>
 <tr><th>Hizmet</th><th>Amaç</th><th>Gönderilen Veri</th></tr>
 <tr><td>Frankfurter (api.frankfurter.dev)</td><td>USD/EUR kuru</td><td>Kur çifti — kişisel veri yok</td></tr>
 <tr><td>Truncgil (finans.truncgil.com)</td><td>Gram altın kuru</td><td>Kur talebi — kişisel veri yok</td></tr>
-<tr><td>CoinGecko / Binance</td><td>BTC/TRY, altın (PAXG) yedeği</td><td>Sembol/çift — kişisel veri yok</td></tr>
-<tr><td>Yahoo Finance</td><td>BIST hisse fiyatı</td><td>Sembol — kişisel veri yok</td></tr>
-<tr><td>EODHD (opsiyonel)</td><td>BIST hisse fiyatı (birincil)</td><td>Sembol — kişisel veri yok</td></tr>
+<tr><td>CoinGecko / Binance (anahtarsız uçlar)</td><td>BTC/TRY fiyatı, altın (PAXG) yedeği</td><td>Sembol/çift — kişisel veri yok</td></tr>
+<tr><td>Yahoo Finance (resmî olmayan uç)</td><td>BIST hisse fiyatı</td><td>Sembol — kişisel veri yok</td></tr>
+<tr><td>EODHD (yalnız lisanslı anahtar tanımlıysa)</td><td>BIST hisse fiyatı (birincil kaynak)</td><td>Sembol — kişisel veri yok</td></tr>
+<tr><td>gold-api.com (api.gold-api.com)</td><td>Gümüş fiyatı yedeği</td><td>İstek — kişisel veri yok</td></tr>
+<tr><td>Google Sheets (docs.google.com)</td><td>Gümüş/hisse yedek köprüsü</td><td>İstek — kişisel veri yok</td></tr>
+<tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>BIST sembol listesinin aylık tazelenmesi</td><td>İstek — kişisel veri yok</td></tr>
+<tr><td>GitHub Pages (msdselim.github.io/kiymetapp)</td><td>TCMB EVDS verisinden derlenen TÜFE serisi (statik dosya)</td><td>İstek — kişisel veri yok</td></tr>
 </table>
+<p>Bu servisler zaman zaman değişebilir (fallback zinciri); hiçbiri hesabınıza veya harcama geçmişinize erişemez, çünkü bu bilgi kendilerine hiç gönderilmez.</p>
+
+<p>Sunucu saati kontrolü (Zaman Kapsülü): Kapsülün açılış gününün telefon saati değiştirilerek aşılmasını önlemek için uygulama, yalnızca saat bilgisini almak üzere api.frankfurter.dev ve www.cloudflare.com/cdn-cgi/trace adreslerine istek atabilir. Yalnızca yanıtın zaman başlığı (Date) okunur. Bu isteklere kapsül içeriği, kişisel veya finansal veri gönderilmez; her internet isteğinde olduğu gibi IP adresiniz ilgili sunucuya ulaşır ve sunucuların kendi kayıt politikalarına tabidir.</p>
 
 <h2>7. Ödeme ve Abonelik</h2>
-<p><strong>Android (Google Play):</strong> Premium abonelik Google Play Faturalandırma ve RevenueCat aracılığıyla işlenir. Ödeme bilgileriniz Google Play tarafından işlenir, uygulama/geliştirici görmez. RevenueCat abonelik durumunuzu anonim bir kimlikle tutar.</p>
-<p><strong>iOS (App Store):</strong> iOS sürümünde uygulama içi satın alma veya abonelik yoktur; uygulama içinde hiçbir ödeme alınmaz ve ödeme bilgisi işlenmez. RevenueCat iOS'ta kullanılmaz. Tüm özellikler ücretsizdir; uygulama reklamlarla desteklenir.</p>
+<p>Kıymet Pro aboneliği, Android'de Google Play Faturalandırma, iOS'ta Apple App Store üzerinden ve RevenueCat aracılığıyla işlenir. Ödeme bilgileriniz (kart no vb.) Google Play veya Apple tarafından işlenir; uygulama veya geliştirici bu bilgiyi görmez. RevenueCat, abonelik durumunuzu (aktif/pasif, plan türü) anonim bir kullanıcı kimliğiyle tutar. Google Play, Apple ve RevenueCat'in kendi gizlilik politikaları geçerlidir.</p>
+<p>RevenueCat, satın alma geçmişinizi (plan türü, satın alma/yenileme/bitiş tarihi, işlem kimliği) ve kendi ürettiği anonim uygulama kullanıcı kimliğini işler; bu kimlik Google hesabınızla, Apple Kimliğinizle veya finansal kayıtlarınızla ilişkilendirilmez, yalnızca Kıymet Pro hakkınızı doğrulamak ve geri yüklemek için kullanılır. RevenueCat ayrıca IP adresi ve cihaz/işletim sistemi bilgisi gibi teknik veriyi kendi politikasına göre işleyebilir. Abonelik kaydı RevenueCat'in saklama politikasına göre tutulur; aboneliği Google Play veya App Store hesabınızdan iptal edersiniz. RevenueCat'teki abonelik kaydınızın silinmesini dgnmedya@gmail.com adresinden talep edebilirsiniz (Ayarlar'daki veri silme ve hesap silme işlemleri bu kaydı kapsamaz).</p>
+<p>Kıymet Pro için 7 günlük ücretsiz deneme sunulabilir (mağaza kurallarına göre hesap başına bir kez). Deneme bitmeden iptal etmezseniz seçtiğiniz plan otomatik olarak yenilenir ve ücretlendirilir; sonraki dönemler de iptal edilmedikçe otomatik yenilenir. İptal ve yönetim mağaza hesabınızdan yapılır: Android'de Google Play > Abonelikler, iOS'ta Ayarlar > Apple Kimliği > Abonelikler. Uygulama içinden doğrudan iptal edilemez.</p>
 
 <h2>8. Analiz, Tanılama ve Reklam</h2>
 <ul>
-  <li><strong>Firebase Crashlytics:</strong> Çökme/hata tanılama (kişisel/finansal veri içermez), Ayarlar'dan kapatılabilir.</li>
-  <li><strong>Firebase Analytics:</strong> Ürün kullanım ölçümü, kişisel/finansal veri içermez, Ayarlar'dan kapatılabilir.</li>
-  <li><strong>Google AdMob:</strong> Reklam gösterir (Android'de premium kullanıcıda hiç yüklenmez). Reklam kimliği/cihaz bilgisi toplayabilir. Android'de AD_ID izni gereklidir.</li>
-  <li><strong>iOS'ta izleme izni (App Tracking Transparency):</strong> Uygulama ilk açılışta, reklam altyapısı başlamadan ve izlemeye yarayabilecek herhangi bir veri toplanmadan önce sistemin izleme izni penceresini gösterir. İzin verirseniz reklam kimliği (IDFA) ilgi alanına göre reklam için kullanılabilir. İzin vermezseniz IDFA hiç kullanılmaz, reklamlar yalnız kişiselleştirilmemiş gösterilir ve izleme amaçlı ikinci bir izin/rıza ekranı gösterilmez. Tercihinizi istediğiniz an iOS Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme bölümünden değiştirebilirsiniz.</li>
+  <li><strong>Firebase Crashlytics</strong>: Çökme/hata tanılama verisi toplar (hata türü, oluştuğu ekran/satır, cihaz modeli/işletim sistemi sürümü) — <strong>kişisel veya finansal veri içermez</strong>. Ayarlar &gt; Veri &amp; Güvenlik'ten kapatılabilir.</li>
+  <li><strong>Firebase Analytics</strong>: Ürün kullanım ölçümü (ör. hangi ekran açıldı, paywall görüntülendi mi, kota aşıldı mı) — olay adı + basit parametre, <strong>kişisel veya finansal veri içermez</strong>. Ayarlar'dan kapatılabilir. Kıymet'e Sor için yalnız sorunun türü (ör. "harcama toplamı", "kur"), anlaşılıp anlaşılmadığı ve hangi ekrandan sorulduğu sayılır; <strong>soru metni, tutar, kategori ya da not asla gönderilmez</strong>.</li>
+  <li><strong>Google AdMob</strong> (reklam): Uygulama, Kıymet Pro aboneliği olmayan kullanıcılara banner/ geçiş/native reklam gösterir (Kıymet Pro abonesinde hiç yüklenmez). AdMob; reklam kimliği (Android Advertising ID / iOS IDFA), cihaz bilgisi ve reklam etkileşim verisi toplayabilir; bu veri Google'ın kendi reklam ağı politikası kapsamında işlenir. <strong>iOS'ta</strong> kişiselleştirilmiş reklam gösterimi için önce <strong>App Tracking Transparency (ATT)</strong> izni istenir — bu pencere ilk açılışta, reklam altyapısı başlamadan ve izlemeye yarayabilecek veri toplanmadan ÖNCE gösterilir, izin reddedilirse IDFA hiç kullanılmaz ve ikinci bir izleme/rıza ekranı gösterilmez (tercih iOS Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme'den değiştirilebilir); izin verilmezse veya reddedilirse reklamlar <strong>kişiselleştirilmemiş</strong> gösterilir, uygulamanın diğer işlevleri ETKİLENMEZ. <strong>Android'de</strong> reklam kimliği (AD_ID) izni, uygulamanın reklam gösterebilmesi için gereklidir; bu husus Play Store beyanında ayrıca işaretlenmiştir.</li>
 </ul>
 
 <h2>9. Çocukların Gizliliği</h2>
-<p>Uygulama 13 yaşın altındaki kullanıcılara yönelik değildir ve bu yaş grubundan bilerek veri toplamaz.</p>
+<p>Uygulama 13 yaşın altındaki kullanıcılara yönelik değildir, yaş hedefi "Everyone/Genel" değil "yetişkin genel kullanıcı kitlesi"dir ve bu yaş grubundan bilerek veri toplamaz.</p>
 
 <h2>10. Veri Aktarımı ve Uluslararası Sunucular</h2>
-<p>Google (Firebase/Firestore, AdMob, Android konuşma tanıma), Apple (iOS konuşma tanıma) ve RevenueCat sunucuları Türkiye dışında olabilir. Finansal veriniz bu aktarımın dışındadır — yalnız cihazda kalır.</p>
+<p>Google (Firebase/Firestore, AdMob, Android konuşma tanıma), Apple (iOS konuşma tanıma, App Store ödemesi) ve RevenueCat sunucuları Türkiye dışında olabilir. Bu servisler kullanıldığı ölçüde (Google ile giriş, bulut yedek, analiz, reklam, abonelik, sesli işlem girişi) ilgili veri bu şirketlerin sunucularına aktarılabilir. Finansal veriniz (harcama/gelir/yatırım kayıtları) bu aktarımın <strong>DIŞINDADIR</strong> — yalnız cihazda kalır, bulut yedeğe dahi şifrelenmeden ya da sizin ayrı parolanız olmadan gitmez.</p>
 
 <h2>11. GDPR — AB Kullanıcı Hakları</h2>
+<p>AB/AEA'da ikamet eden kullanıcılar şu haklara sahiptir:</p>
 <ul>
-  <li>Erişim hakkı</li>
-  <li>Silme hakkı — "Tüm Verileri Temizle" ve "Hesabımı ve Bulut Verilerimi Sil"</li>
-  <li>Taşınabilirlik — şifreli <code>.kbk</code> yedek</li>
-  <li>İtiraz — otomatik profilleme yok</li>
+  <li><strong>Erişim hakkı:</strong> Verilerinizi görmek (uygulama zaten tüm verinizi size gösterir — sunucuda gizli bir kopya yoktur).</li>
+  <li><strong>Silme hakkı:</strong> Ayarlar &gt; "Tüm Verileri Sil" yalnızca o anda açık olan profilin verisini siler; diğer profiller, tema/kilit/bildirim gibi uygulama ayarları ve bulut yedeğiniz silinmez; Google hesabınız ve buluttaki şifreli yedeğiniz Ayarlar &gt; "Hesabımı ve Bulut Verilerimi Sil" ile kalıcı silinir (bkz. <a href="../account-deletion.html">account-deletion.html</a>).</li>
+  <li><strong>Taşınabilirlik:</strong> Şifreli <code>.kbk</code> yedek ile verilerinizi dışa aktarabilirsiniz.</li>
+  <li><strong>İtiraz:</strong> Otomatik profilleme/karar alma sistemi yoktur.</li>
 </ul>
 
 <h2>12. Değişiklikler</h2>
-<p>Politika önemli ölçüde değiştiğinde uygulama içinde bildirim yapılır.</p>
+<p>Gizlilik politikası önemli ölçüde değiştiğinde uygulama içinde bildirim yapılır ve "Son güncelleme" tarihi yenilenir.</p>
 
 <h2>13. İletişim</h2>
-<p>kiymetapp@gmail.com</p>
+<p>dgnmedya@gmail.com — gizlilikle ilgili sorularınız için.</p>
 
-<footer>Kıymet — Muhammed Selim Doğan</footer>
+<footer>Kıymet</footer>
 </body>
 </html>

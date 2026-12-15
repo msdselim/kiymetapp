@@ -25,71 +25,90 @@
 <body>
 <a class="back" href="index.html">&larr; Legal Documents</a>
 <h1>Kıymet Privacy Policy</h1>
-<p class="meta">Last updated: 2026-10-12 · Developer: Muhammed Selim Doğan · kiymetapp@gmail.com</p>
-
+<p class="meta">Last updated: 2026-12-13 · dgnmedya@gmail.com</p>
 
 <h2>1. Introduction</h2>
-<p>Kıymet ("the app") is committed to protecting the privacy of your personal financial information. The app supports <strong>multiple profiles</strong> (up to 5 on the same device); this policy applies identically to every profile.</p>
+<p>Kıymet ("the app") is committed to protecting the privacy of your personal financial information. This policy explains what data is collected, why, where it is stored, and who it may be shared with. The app supports <strong>multiple profiles</strong> (up to 5 on the same device); this policy applies identically to every profile.</p>
 
 <h2>2. Data Storage — Local-First Approach</h2>
-<p><strong>Your financial data is stored on your device and is not sent to any server by default.</strong></p>
+<p><strong>Your financial data (expense/income/investment/debt entries, categories, notes, rate snapshots, budgets, goals, credit-card reminders, subscriptions) is stored on your device and is not sent to any server by default.</strong></p>
 <ul>
-  <li><strong>Encryption:</strong> AES-256, key protected by Android Keystore / iOS Keychain.</li>
-  <li><strong>Multiple profiles:</strong> Each profile's data is stored separately, under the same encryption.</li>
-  <li><strong>Local backup:</strong> Optional encrypted <code>.kbk</code> file, password-protected by you. If the password is lost, nobody — including the developer — can open it.</li>
+  <li><strong>Encryption:</strong> All data is encrypted with AES-256. The encryption key is protected by the Android Keystore / iOS Keychain.</li>
+  <li><strong>Multiple profiles:</strong> You may create more than one profile (e.g. personal/ business). Each profile's data is stored separately on the same device, under the same encryption. Data only crosses profiles if you explicitly restore a local backup into a different profile.</li>
+  <li><strong>Local backup:</strong> You may optionally create an encrypted <code>.kbk</code> backup file and share it through any channel you choose (email, file app, cloud storage). The backup is encrypted with a password you choose; if the password is lost, the backup cannot be opened — not even by the developer.</li>
 </ul>
 
 <h2>3. Microphone — Voice Entry</h2>
-<p>Speech recognition runs via the operating system's built-in speech engine (the <code>speech_to_text</code> package). Raw audio is never written to disk, but during recognition your voice may be sent momentarily to the platform's speech-recognition service (Google on Android, Apple on iOS) for processing — these services use it only to produce text, not as a stored recording. The recognized text is used to fill transaction fields and is stored encrypted. Declining the permission only disables voice entry.</p>
+<p>The app requests microphone access so you can add expense/income/investment entries by voice. Speech recognition runs via the operating system's built-in speech engine (<code>speech_to_text</code>): <strong>raw audio is never written to disk</strong>, but during recognition your voice may be sent momentarily to the platform's speech-recognition service (Google on Android, Apple on iOS) for processing. These services use the audio only to produce text and do not retain it as a recording. The recognized text is then used to fill in transaction fields (amount/category/asset type), and that resulting text is what gets stored, encrypted, on the device. If you decline microphone permission, only voice entry is unavailable — the rest of the app is unaffected.</p>
+<p><strong>On-device recognition:</strong> On Android, if your device supports it (Android 12 or later with the Turkish language pack installed), recognition runs on the device first and your voice never leaves the phone; otherwise Google's speech service is used. On iOS, the operating system decides whether recognition runs on the device or on Apple's servers.</p>
+<p><strong>Ask Kıymet (Kıymet'e Sor):</strong> Questions you type or speak, and their answers, are computed entirely on your device. Question text, question history and questions pinned to the Home screen are never sent to any server and are not included in backups. Rate/stock questions only fetch the current price from the public market services listed in section 6; your question and personal data are not sent with that request. Spoken questions follow the rules in this section. A question asked through Siri is processed by Apple.</p>
 
 <h2>4. Camera — Receipt / Screenshot Scanning (OCR)</h2>
-<p>Receipt and portfolio-screenshot scanning is processed <strong>on-device</strong> (Google ML Kit — no image is uploaded). The raw photo is never saved or transmitted; only the extracted text, after your confirmation, is stored encrypted.</p>
+<p>"Price History" (receipt scanning) and "Import" (portfolio screenshot import) process a camera photo or a gallery image <strong>on-device</strong> (Google ML Kit text recognition — no image is uploaded to the internet). <strong>The raw photo is never saved or transmitted</strong>; only the extracted product name/amount/date text, after your confirmation, is stored encrypted on the device. If you decline camera/gallery permission, only these two features are unavailable.</p>
+
+<p>Bank statements (PDF or screenshot), receipts, portfolio screenshots and product-label photos are read only on your device (Google ML Kit text recognition and on-device PDF reading). Files or images are not sent over the internet and we do not store them. Only information from lines you confirm (amount, date, description, category) is saved, encrypted, on your device. If you choose to share the statement-structure diagnostic, names, card numbers and merchant names are hidden and dates and amounts are altered in the shared text. Statement import is BETA; please review results before saving.</p>
+<p>Price Lens (Bedel Merceği): the label photo is read on your device and is not stored. If you enter an amount by voice, the voice-input rules in section 3 apply: speech is processed by your device's speech recognition service and is not sent to the app's own servers, but the platform service (Google on Android, Apple on iOS) may process it on its own servers.</p>
 
 <h2>5. Google Sign-In and Cloud Backup</h2>
-<p>If you sign in with Google, your name, email address and account ID are obtained through Google's official sign-in component (the <code>google_sign_in</code> package) and used only to authenticate you to your cloud backup — never for advertising or profiling. The optional encrypted cloud backup uses a separate password you choose, encrypted before it ever leaves your device. <strong>This password is kept only in your device's secure storage and never sent to the server</strong> — no one, including the developer, can decrypt it without that password. Your Google account is not linked to your financial data.</p>
+<p>If you choose "Sign in with Google":</p>
+<ul>
+  <li>Your Google account's <strong>name, email address and account ID</strong> are obtained through Google's official sign-in component (the <code>google_sign_in</code> package) and verified via Firebase Authentication. This data is used ONLY to sign in to your cloud backup (to verify the backup is yours); it is never used for advertising, profiling, or linking to your financial data.</li>
+  <li>With this sign-in you may optionally enable <strong>encrypted cloud backup</strong>: data in the same encrypted format as your local <code>.kbk</code> backup, encrypted with a separate cloud-backup password you choose, is stored in Google Firestore (under <code>backups/&lt;account-id&gt;/</code>). <strong>This password is kept only in your device's secure storage (backed by Android Keystore / iOS Keychain) and is never sent to the server</strong> — meaning no one, including the developer, can decrypt your cloud backup without it.</li>
+  <li>Your Google account information is <strong>not linked</strong> to your financial data (it is only used to identify which account a backup belongs to).</li>
+  <li>You can use the app entirely offline without ever using Google Sign-In; in that case none of the data in this section is collected.</li>
+</ul>
 
 <h2>6. Third-Party Market Data APIs</h2>
+<p>The app queries the following public APIs to look up currency/gold/crypto/ stock rates. <strong>No personal or financial data is sent</strong> in these queries — only a generic rate/price request:</p>
 <table>
 <tr><th>Service</th><th>Purpose</th><th>Data Sent</th></tr>
 <tr><td>Frankfurter (api.frankfurter.dev)</td><td>USD/EUR rate</td><td>Currency pair — no personal data</td></tr>
 <tr><td>Truncgil (finans.truncgil.com)</td><td>Gold-gram rate</td><td>Rate request — no personal data</td></tr>
-<tr><td>CoinGecko / Binance</td><td>BTC/TRY price, gold (PAXG) fallback</td><td>Symbol/pair — no personal data</td></tr>
-<tr><td>Yahoo Finance</td><td>BIST stock price</td><td>Symbol — no personal data</td></tr>
-<tr><td>EODHD (optional)</td><td>BIST stock price (primary)</td><td>Symbol — no personal data</td></tr>
+<tr><td>CoinGecko / Binance (keyless endpoints)</td><td>BTC/TRY price, gold (PAXG) fallback</td><td>Symbol/pair — no personal data</td></tr>
+<tr><td>Yahoo Finance (unofficial endpoint)</td><td>BIST stock price</td><td>Symbol — no personal data</td></tr>
+<tr><td>EODHD (only if a licensed key is configured)</td><td>BIST stock price (primary source)</td><td>Symbol — no personal data</td></tr>
+<tr><td>gold-api.com (api.gold-api.com)</td><td>Silver price fallback</td><td>Request — no personal data</td></tr>
+<tr><td>Google Sheets (docs.google.com)</td><td>Silver/stock fallback bridge</td><td>Request — no personal data</td></tr>
+<tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>Monthly refresh of the BIST symbol list</td><td>Request — no personal data</td></tr>
+<tr><td>GitHub Pages (msdselim.github.io/kiymetapp)</td><td>CPI series compiled from TCMB EVDS data (static file)</td><td>Request — no personal data</td></tr>
 </table>
+<p>This fallback chain may change over time; none of these services can access your account or spending history, because that information is never sent to them.</p>
+
+<p>Server clock check (Time Capsule): to stop a capsule's opening date from being bypassed by changing the phone clock, the app may send requests to api.frankfurter.dev and www.cloudflare.com/cdn-cgi/trace solely to read the time. Only the response's time header (Date) is read. No capsule content or personal/financial data is sent; as with any internet request, your IP address reaches the server, which is subject to its own logging policy.</p>
 
 <h2>7. Payment and Subscription</h2>
-<p><strong>Android (Google Play):</strong> Premium subscription is processed via Google Play Billing and RevenueCat. Payment details are handled by Google Play; the app/developer never sees them.</p>
-<p><strong>iOS (App Store):</strong> The iOS version has no in-app purchases or subscriptions. No payments are taken in the app and no payment information is processed. RevenueCat is not used on iOS. All features are free; the app is supported by ads.</p>
+<p>The Kıymet Pro subscription is processed through Google Play Billing on Android, the Apple App Store on iOS, and RevenueCat. Your payment details (card number, etc.) are handled by Google Play or Apple; the app/developer never sees them. RevenueCat keeps your subscription status (active/inactive, plan) under an anonymous user ID. Google Play's, Apple's and RevenueCat's own privacy policies apply.</p>
+<p>RevenueCat processes your purchase history (plan type, purchase/renewal/expiry dates, transaction ID) and an anonymous app user ID it generates; this ID is not linked to your Google account, Apple ID or financial records and is used only to verify and restore your Kıymet Pro entitlement. RevenueCat may also process technical data such as IP address and device/OS information under its own policy. The subscription record is retained according to RevenueCat's retention policy; you cancel in your Google Play or App Store account. You can request deletion of your RevenueCat subscription record at dgnmedya@gmail.com (the in-app data-deletion and account-deletion actions do not cover this record).</p>
+<p>A 7-day free trial may be offered for Kıymet Pro (once per account, per store rules). If you do not cancel before the trial ends, the plan you chose renews automatically and is charged; later periods also renew automatically unless cancelled. Cancellation and management are done in your store account: on Android, Google Play > Subscriptions; on iOS, Settings > Apple ID > Subscriptions. It cannot be cancelled directly inside the app.</p>
 
 <h2>8. Analytics, Diagnostics and Advertising</h2>
 <ul>
-  <li><strong>Firebase Crashlytics:</strong> Crash diagnostics, no personal/financial data, can be turned off in Settings.</li>
-  <li><strong>Firebase Analytics:</strong> Usage measurement, no personal/financial data, can be turned off in Settings.</li>
-  <li><strong>Google AdMob:</strong> Shows ads (on Android, never loaded for premium users). May collect an advertising identifier and device info. AD_ID permission required on Android.</li>
-  <li><strong>iOS tracking permission (App Tracking Transparency):</strong> On first launch, before the ads SDK starts and before any data that could be used for tracking is collected, the app shows the system tracking permission prompt. If you allow it, the advertising identifier (IDFA) may be used for interest-based ads. If you decline, the IDFA is never used, ads are shown as non-personalized only, and no second tracking or consent prompt is shown. You can change your choice anytime in iOS Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+  <li><strong>Firebase Crashlytics</strong>: Collects crash/error diagnostics (error type, screen/line where it occurred, device model/OS version) — <strong>contains no personal or financial data</strong>. Can be turned off under Settings &gt; Data &amp; Security.</li>
+  <li><strong>Firebase Analytics</strong>: Product usage measurement (e.g. which screen was opened, whether the paywall was shown, whether a quota was hit) — event name + simple parameter, <strong>no personal or financial data</strong>. Can be turned off under Settings. For Ask Kıymet, only the question type (e.g. "spending total", "exchange rate"), whether it was understood and which screen it was asked from are counted; <strong>question text, amounts, categories and notes are never sent</strong>.</li>
+  <li><strong>Google AdMob</strong> (advertising): The app shows banner/interstitial/native ads to users without a Kıymet Pro subscription (never loaded for Kıymet Pro subscribers). AdMob may collect an advertising identifier (Android Advertising ID / iOS IDFA), device information, and ad interaction data, processed under Google's ad-network policy. <strong>On iOS</strong>, an <strong>App Tracking Transparency (ATT)</strong> prompt is shown on first launch, before the ads SDK starts and before any data that could be used for tracking is collected; if permission is denied, the IDFA is never used, no second tracking/consent prompt is shown, ads are shown <strong>non-personalized</strong> and no other app functionality is affected. <strong>On Android</strong>, the advertising ID (AD_ID) permission is required for the app to show ads; this is separately declared in the Play Store data safety form.</li>
 </ul>
 
 <h2>9. Children's Privacy</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect data from that age group.</p>
 
 <h2>10. Data Transfer and International Servers</h2>
-<p>Google (including Android speech recognition), Apple (iOS speech recognition), and RevenueCat servers may be outside Turkey. Your financial data is excluded from this transfer — it stays on-device.</p>
+<p>Google (Firebase/Firestore, AdMob, Android speech recognition), Apple (iOS speech recognition, App Store payment), and RevenueCat servers may be located outside Turkey. To the extent these services are used (Google Sign-In, cloud backup, analytics, ads, subscription, voice entry), the relevant data may be transferred to these companies' servers. Your financial data (expense/income/investment records) is <strong>excluded</strong> from this transfer — it stays on-device and never reaches the cloud backup unencrypted or without your separate password.</p>
 
 <h2>11. GDPR — Rights of EU/EEA Users</h2>
+<p>Users residing in the EU/EEA have the following rights:</p>
 <ul>
-  <li>Access</li>
-  <li>Erasure — "Clear All Data" and "Delete My Account and Cloud Data"</li>
-  <li>Portability — encrypted <code>.kbk</code> backup</li>
-  <li>Objection — no automated profiling</li>
+  <li><strong>Access:</strong> See your data (the app already shows you all of it — there is no hidden server-side copy).</li>
+  <li><strong>Erasure:</strong> Settings &gt; "Delete All Data" deletes only the data of the profile that is currently open; other profiles, app settings such as theme/lock/notifications, and your cloud backup are not deleted; your Google account link and encrypted cloud backup are permanently deleted via Settings &gt; "Delete My Account and Cloud Data" (see <a href="../account-deletion.html">account-deletion.html</a>).</li>
+  <li><strong>Portability:</strong> Export your data via an encrypted <code>.kbk</code> backup.</li>
+  <li><strong>Objection:</strong> There is no automated profiling/decision-making system.</li>
 </ul>
 
 <h2>12. Changes</h2>
-<p>You will be notified in-app of material changes.</p>
+<p>When this policy changes materially, you will be notified in-app and the "Last updated" date will be refreshed.</p>
 
 <h2>13. Contact</h2>
-<p>kiymetapp@gmail.com</p>
+<p>dgnmedya@gmail.com — for privacy questions.</p>
 
-<footer>Kıymet — Muhammed Selim Doğan</footer>
+<footer>Kıymet</footer>
 </body>
 </html>
